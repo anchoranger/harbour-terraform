@@ -2,5 +2,7 @@
 *.key
 .env
 
+terraform.tfvars
+
 .idea/
 .terraform/

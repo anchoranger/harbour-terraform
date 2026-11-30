@@ -7,11 +7,11 @@ variable "cloudflare_zone_id" {
   type = string
 }
 
-variable "hostname" {
+variable "harbour_image" {
   type = string
 }
 
-variable "harbour_image" {
+variable "hostname" {
   type = string
 }
 
@@ -27,10 +27,8 @@ variable "smtp" {
   type = object({
     host = string
     port = string
-    from = object({
-      name = string
-      mail = string
-    })
+    from_name = string
+    from_mail = string
     headers = map(string)
   })
 }
