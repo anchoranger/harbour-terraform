@@ -403,12 +403,12 @@ module "ecs" {
             { name = "FILESTORE_FILEPATH", value = "/srv/www" },
             { name = "SMTP_HOST", value = var.smtp.host },
             { name = "SMTP_PORT", value = var.smtp.port },
-            { name = "SMTP_FROM_NAME", value = var.smtp.from.name },
-            { name = "SMTP_FROM_MAIL", value = var.smtp.from.mail },
+            { name = "SMTP_FROM_NAME", value = var.smtp.from_name },
+            { name = "SMTP_FROM_MAIL", value = var.smtp.from_mail },
             { name = "SMTP_AUTHENTICATION_MODE", value = "basic" },
             { name = "SMTP_USERNAME", value = var.smtp_auth.username },
             { name = "SMTP_PASSWORD", value = var.smtp_auth.password },
-            { name = "SMTP_HEADERS", value = var.smtp.headers },
+            { name = "SMTP_HEADERS", value = join(";", [for key, value in var.smtp.headers : "${key}=${value}"]) },
           ]
 
           readonlyRootFilesystem = true
