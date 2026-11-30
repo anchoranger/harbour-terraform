@@ -408,7 +408,7 @@ module "ecs" {
             { name = "SMTP_AUTHENTICATION_MODE", value = "basic" },
             { name = "SMTP_USERNAME", value = var.smtp_auth.username },
             { name = "SMTP_PASSWORD", value = var.smtp_auth.password },
-            { name = "SMTP_HEADERS", value = join(";", [for key, value in var.smtp.headers : "${key}=${value}"]) },
+            { name = "SMTP_HEADERS", value = join(";", [for key, value in var.smtp.headers : "${key}: ${value}"]) },
           ]
 
           readonlyRootFilesystem = true
