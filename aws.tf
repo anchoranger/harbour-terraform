@@ -4,7 +4,7 @@ data "aws_caller_identity" "current" {}
 locals {
   name = "harbour"
 
-  azs  = slice(data.aws_availability_zones.available, 0, 3)
+  azs  = slice(data.aws_availability_zones.available.names, 0, 3)
   cidr = "10.0.0.0/16"
 
   container_name = "harbour-server"
@@ -15,7 +15,7 @@ locals {
   }
 }
 
-ephemeral "random_password" "db_password" {
+resource "random_password" "db_password" {
   length           = 16
   override_special = "!#$%&*()-_=+[]{}<>:?"
 }
@@ -100,7 +100,7 @@ module "db" {
   db_name             = "demodb"
   username            = "user"
   port                = "5432"
-  password_wo         = ephemeral.random_password.db_password.result
+  password_wo         = random_password.db_password.result
   password_wo_version = 1
 
   manage_master_user_password = false
@@ -254,6 +254,8 @@ module "alb" {
         timeout             = 5
         unhealthy_threshold = 2
       }
+
+      create_attachment = false
     }
   }
 
@@ -276,8 +278,8 @@ module "efs" {
   # File system policy
   attach_policy                      = true
   bypass_policy_lockout_safety_check = false
-  policy_statements = [
-    {
+  policy_statements = {
+    allow_mount = {
       sid     = "Example"
       actions = ["elasticfilesystem:ClientMount"]
       principals = [
@@ -287,7 +289,7 @@ module "efs" {
         }
       ]
     }
-  ]
+  }
 
   # Mount targets / security group
   mount_targets              = { for k, v in zipmap(local.azs, module.vpc.private_subnets) : k => { subnet_id = v } }
@@ -361,7 +363,6 @@ module "ecs" {
       cpu    = 512
       memory = 1024
 
-      # Container definition(s)
       container_definitions = {
         (local.container_name) = {
           cpu       = 512
@@ -390,7 +391,7 @@ module "ecs" {
             { name = "DATABASE_PORT", value = module.db.db_instance_port },
             { name = "DATABASE_NAME", value = module.db.db_instance_name },
             { name = "DATABASE_USER", value = module.db.db_instance_username },
-            { name = "DATABASE_PASSWORD", value = ephemeral.random_password.db_password.result },
+            { name = "DATABASE_PASSWORD", value = random_password.db_password.result },
             { name = "REDIS_HOST", value = module.elasticache.cluster_address },
             { name = "REDIS_PORT", value = module.elasticache.replication_group_port },
             { name = "OTEL_ENABLED", value = "true" },
