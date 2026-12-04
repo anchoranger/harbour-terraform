@@ -425,7 +425,7 @@ module "ecs" {
 
           efs_volume_configuration = {
             file_system_id     = module.efs.id
-            transit_encryption = true
+            transit_encryption = "ENABLED"
 
             authorization_config = {
               access_point_id = module.efs.access_points["uploads"].id
