@@ -5,7 +5,7 @@ resource "cloudflare_dns_record" "www" {
   type    = "CNAME"
   content = module.alb.dns_name
 
-  ttl = 3600
+  ttl = 1
   proxied = true
   settings = {
     ipv4_only = true
