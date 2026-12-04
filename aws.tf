@@ -89,7 +89,7 @@ module "db" {
   identifier = "${local.name}-db"
 
   engine                   = "postgres"
-  engine_version           = "18.3-R2"
+  engine_version           = "18.3"
   engine_lifecycle_support = "open-source-rds-extended-support-disabled"
   family                   = "postgres18"
   major_engine_version     = "18"
