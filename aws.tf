@@ -385,6 +385,14 @@ module "ecs" {
             }
           ]
 
+          mountPoints = [
+            {
+              sourceVolume = "uploads"
+              containerPath = "/srv/www"
+              readOnly = false
+            }
+          ]
+
           environment = [
             { name = "TIMEZONE", value = "Asia/Kuala_Lumpur" },
             { name = "DATABASE_HOST", value = nonsensitive(module.db.db_instance_address) },
@@ -420,8 +428,7 @@ module "ecs" {
 
       volume = {
         uploads = {
-          name      = "uploads"
-          host_path = "/srv/www"
+          name = "uploads"
 
           efs_volume_configuration = {
             file_system_id     = module.efs.id
