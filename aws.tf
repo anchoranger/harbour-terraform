@@ -98,7 +98,7 @@ module "db" {
   allocated_storage = 5
 
   db_name             = "demodb"
-  username            = "user"
+  username            = "harbour"
   port                = "5432"
   password_wo         = random_password.db_password.result
   password_wo_version = 1
