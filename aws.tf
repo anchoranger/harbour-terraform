@@ -469,7 +469,7 @@ module "ecs" {
             "elasticfilesystem:ClientWrite",
             "elasticfilesystem:ClientRootAccess"
           ]
-          resource = [module.efs.arn]
+          resources = [module.efs.arn]
         }
       ]
 
