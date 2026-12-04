@@ -7,8 +7,4 @@ resource "cloudflare_dns_record" "www" {
 
   ttl = 1
   proxied = true
-  settings = {
-    ipv4_only = true
-    ipv6_only = true
-  }
 }
