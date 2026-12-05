@@ -382,7 +382,7 @@ module "ecs" {
           image     = var.harbour_image
 
           healthCheck = {
-            command = ["CMD-SHELL", "harbour healthcheck http://localhost:8080 || exit 1"]
+            command = ["CMD-SHELL", "/harbour healthcheck http://localhost:8080 || exit 1"]
           }
 
           portMappings = [
