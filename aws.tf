@@ -411,6 +411,7 @@ module "ecs" {
             { name = "DATABASE_NAME", value = nonsensitive(module.db.db_instance_name) },
             { name = "DATABASE_USER", value = nonsensitive(module.db.db_instance_username) },
             { name = "DATABASE_PASSWORD", value = nonsensitive(random_password.db_password.result) },
+            { name = "DATABASE_SSL_MODE", value = "require" },
             { name = "REDIS_HOST", value = module.elasticache.cluster_address },
             { name = "REDIS_PORT", value = module.elasticache.replication_group_port },
             { name = "OTEL_ENABLED", value = "true" },
