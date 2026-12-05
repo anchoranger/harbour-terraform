@@ -417,6 +417,7 @@ module "ecs" {
 
           environment = [
             { name = "TIMEZONE", value = "Asia/Kuala_Lumpur" },
+            { name = "ENVIRONMENT", value = "production" },
             { name = "DATABASE_HOST", value = nonsensitive(module.db.db_instance_address) },
             { name = "DATABASE_PORT", value = nonsensitive(module.db.db_instance_port) },
             { name = "DATABASE_NAME", value = nonsensitive(module.db.db_instance_name) },
@@ -426,7 +427,7 @@ module "ecs" {
             { name = "REDIS_HOST", value = module.elasticache.cluster_cache_nodes[0].address },
             { name = "REDIS_PORT", value = module.elasticache.cluster_cache_nodes[0].port3 },
             { name = "OTEL_ENABLED", value = "true" },
-            { name = "OTEL_LOG_LEVEL", value = "production" },
+            { name = "OTEL_LOG_LEVEL", value = "development" },
             { name = "JWT_ACCESS_ENCRYPT_KEY", value = nonsensitive(var.jwt_encrypt_key.access) },
             { name = "JWT_ACCESS_EXPIRE_SECONDS", value = "900" },
             { name = "JWT_REFRESH_ENCRYPT_KEY", value = nonsensitive(var.jwt_encrypt_key.refresh) },
