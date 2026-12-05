@@ -247,9 +247,9 @@ module "alb" {
         enabled             = true
         healthy_threshold   = 5
         interval            = 30
-        matcher             = "200"
+        matcher             = "200,404"
         path                = "/"
-        port                = "traffic-port"
+        port                = 8080
         protocol            = "HTTP"
         timeout             = 5
         unhealthy_threshold = 2
