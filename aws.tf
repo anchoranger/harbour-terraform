@@ -25,6 +25,16 @@ resource "aws_service_discovery_http_namespace" "this" {
   description = "CloudMap namespace for ${local.name}"
 }
 
+resource "aws_iam_server_certificate" "self" {
+  name             = "self_cert"
+  certificate_body = file("cert.crt")
+  private_key      = file("cert.key")
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
 module "kms" {
   source  = "terraform-aws-modules/kms/aws"
   version = "~> 1.0"
@@ -190,9 +200,9 @@ module "alb" {
 
   # Security Group
   security_group_ingress_rules = {
-    all_http = {
-      from_port   = 80
-      to_port     = 80
+    all_https = {
+      from_port   = 443
+      to_port     = 443
       ip_protocol = "tcp"
       cidr_ipv4   = "0.0.0.0/0"
     }
@@ -205,9 +215,11 @@ module "alb" {
   }
 
   listeners = {
-    ex-http = {
-      port     = 80
-      protocol = "HTTP"
+    ex-https = {
+      port            = 443
+      protocol        = "HTTPS"
+      ssl_policy      = "ELBSecurityPolicy-2016-08"
+      certificate_arn = aws_iam_server_certificate.self.arn
 
       forward = {
         target_group_key = "ex-ecs"
