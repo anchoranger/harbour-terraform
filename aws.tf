@@ -49,7 +49,7 @@ module "vpc" {
 
   create_database_subnet_group = true
 
-  enable_nat_gateway = false
+  enable_nat_gateway = true
   single_nat_gateway = true
 
   tags = local.tags
@@ -348,6 +348,15 @@ module "ecs" {
 
   cluster_name = "${local.name}-ecs-cluster"
 
+  cluster_configuration = {
+    execute_command_configuration = {
+      logging = "OVERRIDE"
+      log_configuration = {
+        cloud_watch_log_group_name = "/aws/ecs/aws-ec2"
+      }
+    }
+  }
+
   # Cluster capacity providers
   cluster_capacity_providers = ["FARGATE", "FARGATE_SPOT"]
   default_capacity_provider_strategy = {
@@ -389,9 +398,9 @@ module "ecs" {
 
           mountPoints = [
             {
-              sourceVolume = "uploads"
+              sourceVolume  = "uploads"
               containerPath = "/srv/www"
-              readOnly = false
+              readOnly      = false
             }
           ]
 
