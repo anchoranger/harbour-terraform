@@ -425,7 +425,7 @@ module "ecs" {
             { name = "DATABASE_PASSWORD", value = nonsensitive(random_password.db_password.result) },
             { name = "DATABASE_SSL_MODE", value = "require" },
             { name = "REDIS_HOST", value = module.elasticache.cluster_cache_nodes[0].address },
-            { name = "REDIS_PORT", value = module.elasticache.cluster_cache_nodes[0].port3 },
+            { name = "REDIS_PORT", value = module.elasticache.cluster_cache_nodes[0].port },
             { name = "OTEL_ENABLED", value = "true" },
             { name = "OTEL_LOG_LEVEL", value = "development" },
             { name = "JWT_ACCESS_ENCRYPT_KEY", value = nonsensitive(var.jwt_encrypt_key.access) },
