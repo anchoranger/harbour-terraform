@@ -381,8 +381,6 @@ module "ecs" {
           essential = true
           image     = var.harbour_image
 
-          command = ["CMD-SHELL", "harbour server"]
-
           healthCheck = {
             command = ["CMD-SHELL", "harbour healthcheck http://localhost:8080 || exit 1"]
           }
