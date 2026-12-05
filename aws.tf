@@ -237,8 +237,9 @@ module "alb" {
 
   target_groups = {
     ex-ecs = {
-      backend_protocol                  = "HTTP"
-      backend_port                      = local.container_port
+      protocol_version                  = "GRPC"
+      protocol                          = "HTTP"
+      port                              = local.container_port
       target_type                       = "ip"
       deregistration_delay              = 5
       load_balancing_cross_zone_enabled = true
@@ -247,8 +248,8 @@ module "alb" {
         enabled             = true
         healthy_threshold   = 5
         interval            = 30
-        matcher             = "200,404"
-        path                = "/"
+        match               = "0"
+        path                = "/grpc.health.v1.Health/Check"
         port                = 8080
         protocol            = "HTTP"
         timeout             = 5
@@ -381,9 +382,9 @@ module "ecs" {
           essential = true
           image     = var.harbour_image
 
-          healthCheck = {
-            command = ["CMD-SHELL", "/harbour healthcheck http://localhost:8080 || exit 1"]
-          }
+          # healthCheck = {
+          #   command = ["CMD-SHELL", "/harbour healthcheck http://localhost:8080 || exit 1"]
+          # }
 
           portMappings = [
             {
