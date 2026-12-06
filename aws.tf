@@ -260,7 +260,7 @@ module "alb" {
         enabled             = true
         healthy_threshold   = 5
         interval            = 30
-        match               = "0"
+        matcher             = "0"
         path                = "/grpc.health.v1.Health/Check"
         port                = 8080
         protocol            = "HTTP"
