@@ -10,6 +10,7 @@ Terraform configuration to deploy harbour-server on AWS with ECS.
 - [AWS](https://signin.aws.amazon.com) account with access to ECS & Fargate, VPC, ELB, SSH
 - [Cloudflare](https://dash.cloudflare.com/login) account and registered domains 
   - With an API token with `Zone DNS` read and write and `SSL and Certificates` read and write permissions.
+- [Terraform](https://developer.hashicorp.com/terraform/install)
 
 Generate SSL certs, `cert.crt` and `cert.key`, by following this guide https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/aws-alb-integration/.
 
