@@ -20,10 +20,10 @@ resource "random_password" "db_password" {
   override_special = "!#$%&*()-_=+[]{}<>:?"
 }
 
-resource "aws_service_discovery_http_namespace" "this" {
-  name        = local.name
-  description = "CloudMap namespace for ${local.name}"
-}
+# resource "aws_service_discovery_http_namespace" "this" {
+#   name        = local.name
+#   description = "CloudMap namespace for ${local.name}"
+# }
 
 resource "aws_iam_server_certificate" "self" {
   name             = "self_cert"
@@ -466,17 +466,17 @@ module "ecs" {
         }
       }
 
-      service_connect_configuration = {
-        namespace = aws_service_discovery_http_namespace.this.arn
-        service = [{
-          client_alias = {
-            port     = local.container_port
-            dns_name = local.container_name
-          }
-          port_name      = local.container_name
-          discovery_name = local.container_name
-        }]
-      }
+      # service_connect_configuration = {
+      #   namespace = aws_service_discovery_http_namespace.this.arn
+      #   service = [{
+      #     client_alias = {
+      #       port     = local.container_port
+      #       dns_name = local.container_name
+      #     }
+      #     port_name      = local.container_name
+      #     discovery_name = local.container_name
+      #   }]
+      # }
 
       load_balancer = {
         service = {
